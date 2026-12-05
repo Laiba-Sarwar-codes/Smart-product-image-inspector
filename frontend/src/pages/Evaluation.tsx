@@ -49,12 +49,40 @@ export default function Evaluation() {
 
       {metrics.localization && (
         <div className="mt-6 bg-white border border-slate-200 rounded-xl p-6">
-          <h3 className="font-semibold text-slate-700 mb-3">Localization Evaluation</h3>
-          <div className="grid grid-cols-3 gap-4 text-sm">
-            <Stat label="Mean IoU" value={metrics.localization.mean_iou.toFixed(3)} />
-            <Stat label="Mean Dice" value={metrics.localization.mean_dice.toFixed(3)} />
-            <Stat label="Evaluated samples" value={String(metrics.localization.evaluated_samples)} />
+          <h3 className="font-semibold text-slate-700 mb-2">
+            Localization Evaluation
+            {metrics.localization.evaluation_split && (
+              <span className="ml-2 text-xs font-normal text-slate-400">(split: {metrics.localization.evaluation_split})</span>
+            )}
+          </h3>
+          <p className="text-xs text-slate-500 mb-4">
+            Pixel-level comparison of predicted candidate mask vs KolektorSDD2 ground-truth masks.
+            High recall with low precision indicates over-segmentation (most pixels flagged as defect).
+          </p>
+          <div className="mb-4">
+            <p className="text-xs font-semibold text-slate-600 mb-2 uppercase tracking-wide">Defective images</p>
+            <div className="grid grid-cols-3 gap-3 text-sm">
+              <Stat label="Mean IoU" value={metrics.localization.mean_iou.toFixed(3)} />
+              <Stat label="Median IoU" value={metrics.localization.median_iou?.toFixed(3) ?? '—'} />
+              <Stat label="Mean Dice" value={metrics.localization.mean_dice.toFixed(3)} />
+              <Stat label="Precision" value={metrics.localization.mean_precision?.toFixed(3) ?? '—'} />
+              <Stat label="Recall" value={metrics.localization.mean_recall?.toFixed(3) ?? '—'} />
+              <Stat label="F1" value={metrics.localization.mean_f1?.toFixed(3) ?? '—'} />
+              <Stat label="FP pixel rate" value={metrics.localization.mean_fp_rate?.toFixed(3) ?? '—'} />
+              <Stat label="FN pixel rate" value={metrics.localization.mean_fn_rate?.toFixed(3) ?? '—'} />
+              <Stat label="Defective evaluated" value={String(metrics.localization.defective_samples ?? metrics.localization.evaluated_samples)} />
+            </div>
           </div>
+          {metrics.localization.normal_samples_checked != null && (
+            <div>
+              <p className="text-xs font-semibold text-slate-600 mb-2 uppercase tracking-wide">Normal image false-positive check</p>
+              <div className="grid grid-cols-3 gap-3 text-sm">
+                <Stat label="Normal checked" value={String(metrics.localization.normal_samples_checked)} />
+                <Stat label="FP &gt;1% pixels" value={String(metrics.localization.normal_fp_flagged ?? '—')} />
+                <Stat label="FP rate avg" value={metrics.localization.mean_fp_rate?.toFixed(3) ?? '—'} />
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>

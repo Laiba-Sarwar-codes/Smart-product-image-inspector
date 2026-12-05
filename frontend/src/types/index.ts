@@ -81,7 +81,18 @@ export interface ClassificationMetrics {
 export interface LocalizationMetrics {
   mean_iou: number
   mean_dice: number
+  mean_precision?: number
+  mean_recall?: number
+  mean_f1?: number
+  mean_fp_rate?: number
+  mean_fn_rate?: number
+  median_iou?: number
+  median_dice?: number
   evaluated_samples: number
+  defective_samples?: number
+  normal_samples_checked?: number
+  normal_fp_flagged?: number
+  evaluation_split?: string
 }
 
 export interface HistoryRecord {

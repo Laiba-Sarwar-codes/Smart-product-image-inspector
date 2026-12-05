@@ -89,7 +89,18 @@ class ClassificationMetrics(BaseModel):
 class LocalizationMetrics(BaseModel):
     mean_iou: float
     mean_dice: float
+    mean_precision: Optional[float] = None
+    mean_recall: Optional[float] = None
+    mean_f1: Optional[float] = None
+    mean_fp_rate: Optional[float] = None
+    mean_fn_rate: Optional[float] = None
+    median_iou: Optional[float] = None
+    median_dice: Optional[float] = None
     evaluated_samples: int
+    defective_samples: Optional[int] = None
+    normal_samples_checked: Optional[int] = None
+    normal_fp_flagged: Optional[int] = None
+    evaluation_split: Optional[str] = None
 
 
 class DatasetInfo(BaseModel):

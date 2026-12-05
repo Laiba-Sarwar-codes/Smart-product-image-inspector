@@ -6,6 +6,7 @@ from ..schemas.responses import MetricsResponse, ClassificationMetrics, Localiza
 router = APIRouter()
 
 METRICS_PATH = Path(__file__).parent.parent.parent.parent / "results" / "metrics" / "evaluation_results.json"
+LOC_PATH = Path(__file__).parent.parent.parent.parent / "results" / "localization_eval" / "localization_results_train.json"
 
 
 @router.get("/metrics", response_model=MetricsResponse)
@@ -39,6 +40,27 @@ def get_metrics():
             mean_iou=ld["mean_iou"],
             mean_dice=ld["mean_dice"],
             evaluated_samples=ld["evaluated_samples"],
+        )
+    # Load full localization evaluation results when available
+    if loc is None and LOC_PATH.exists():
+        with open(LOC_PATH) as _f:
+            _loc = json.load(_f)["summary"]
+        _da = _loc.get("defective_aggregate", {})
+        loc = LocalizationMetrics(
+            mean_iou=_da.get("iou", {}).get("mean", 0.0),
+            mean_dice=_da.get("dice", {}).get("mean", 0.0),
+            mean_precision=_da.get("precision", {}).get("mean"),
+            mean_recall=_da.get("recall", {}).get("mean"),
+            mean_f1=_da.get("f1", {}).get("mean"),
+            mean_fp_rate=_da.get("fp_rate", {}).get("mean"),
+            mean_fn_rate=_da.get("fn_rate", {}).get("mean"),
+            median_iou=_da.get("iou", {}).get("median"),
+            median_dice=_da.get("dice", {}).get("median"),
+            evaluated_samples=_loc.get("defective_evaluated", 0),
+            defective_samples=_loc.get("defective_evaluated"),
+            normal_samples_checked=_loc.get("normal_evaluated"),
+            normal_fp_flagged=_loc.get("normal_fp_flagged_above_1pct"),
+            evaluation_split=_loc.get("split"),
         )
 
     di = None
