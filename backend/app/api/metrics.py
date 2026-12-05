@@ -1,0 +1,46 @@
+import json
+from pathlib import Path
+from fastapi import APIRouter, HTTPException
+from ..schemas.responses import MetricsResponse, ClassificationMetrics, LocalizationMetrics
+
+router = APIRouter()
+
+METRICS_PATH = Path(__file__).parent.parent.parent.parent / "results" / "metrics" / "evaluation_results.json"
+
+
+@router.get("/metrics", response_model=MetricsResponse)
+def get_metrics():
+    if not METRICS_PATH.exists():
+        raise HTTPException(
+            503,
+            "Evaluation results not found. Train models and run evaluation first "
+            "(python -m backend.scripts.train_models)."
+        )
+    with open(METRICS_PATH) as f:
+        data = json.load(f)
+
+    def parse_cls(d: dict) -> ClassificationMetrics:
+        return ClassificationMetrics(
+            accuracy=d["accuracy"],
+            precision=d["precision"],
+            recall=d["recall"],
+            f1_score=d["f1_score"],
+            confusion_matrix=d["confusion_matrix"],
+            report=d.get("report", ""),
+            defective_recall=d.get("defective_recall", d["recall"]),
+        )
+
+    loc = None
+    if "localization" in data:
+        ld = data["localization"]
+        loc = LocalizationMetrics(
+            mean_iou=ld["mean_iou"],
+            mean_dice=ld["mean_dice"],
+            evaluated_samples=ld["evaluated_samples"],
+        )
+
+    return MetricsResponse(
+        svm=parse_cls(data["svm"]),
+        random_forest=parse_cls(data["random_forest"]),
+        localization=loc,
+    )

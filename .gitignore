@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# macOS
+.DS_Store
+*.DS_Store
+
+# Dataset (large files — download separately)
+data/raw/
+data/processed/
+
+# Trained models (large)
+saved_models/*.joblib
+
+# Results
+results/metrics/
+results/visualizations/
+# Keep history template
+!results/inspection_history.csv
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# Secrets / env
+.env
+*.env
