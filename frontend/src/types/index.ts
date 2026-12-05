@@ -62,10 +62,33 @@ export interface PipelineResult {
 
 // ── Metrics types ───────────────────────────────────────────────────────────
 
+export interface MethodMetrics {
+  mean_iou: number
+  mean_dice: number
+  mean_precision: number
+  mean_recall: number
+  mean_f1: number
+  mean_fp_rate: number
+  median_iou: number
+  median_f1: number
+  evaluated_samples: number
+}
+
+export interface LocalizationComparison {
+  baseline?: MethodMetrics
+  local_mean_dev?: MethodMetrics
+  gaussian_residual?: MethodMetrics
+  adaptive_threshold?: MethodMetrics
+  best_method?: string
+  normal_fp_flagged?: Record<string, {flagged: number; checked: number}>
+  split_policy?: string
+}
+
 export interface ModelMetrics {
   svm: ClassificationMetrics
   random_forest: ClassificationMetrics
   localization?: LocalizationMetrics
+  localization_comparison?: LocalizationComparison
 }
 
 export interface ClassificationMetrics {

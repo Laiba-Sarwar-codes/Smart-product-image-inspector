@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../services/api'
-import type { ModelMetrics } from '../types'
+import type { ModelMetrics, LocalizationComparison, MethodMetrics } from '../types'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 
 export default function Evaluation() {
@@ -85,6 +85,76 @@ export default function Evaluation() {
           )}
         </div>
       )}
+
+      {metrics.localization_comparison && (
+        <LocalizationComparisonTable cmp={metrics.localization_comparison} />
+      )}
+    </div>
+  )
+}
+
+function LocalizationComparisonTable({ cmp }: { cmp: LocalizationComparison }) {
+  const METHOD_LABELS: Record<string, string> = {
+    baseline: 'Baseline (Canny+Otsu)',
+    local_mean_dev: 'A: Local Mean Deviation',
+    gaussian_residual: 'B: Gaussian Residual',
+    adaptive_threshold: 'C: Adaptive Threshold',
+  }
+  const methods = ['baseline','local_mean_dev','gaussian_residual','adaptive_threshold'] as const
+  const rows = methods.map(k => ({ key: k, m: cmp[k] as MethodMetrics | undefined })).filter(r => r.m)
+
+  return (
+    <div className="mt-6 bg-white border border-slate-200 rounded-xl p-6">
+      <h3 className="font-semibold text-slate-700 mb-1">Localization Method Comparison</h3>
+      <p className="text-xs text-slate-500 mb-1">
+        All four methods evaluated on dev-test split (75% of defective train images, 185 samples).
+        Parameters selected on validation split only (61 samples). Official test set untouched.
+      </p>
+      {cmp.best_method && (
+        <p className="text-xs text-green-700 font-medium mb-3">
+          Selected method: <strong>{METHOD_LABELS[cmp.best_method] ?? cmp.best_method}</strong>
+          {' '}— now used in /api/inspect
+        </p>
+      )}
+      <div className="overflow-x-auto">
+        <table className="text-xs w-full border-collapse">
+          <thead>
+            <tr className="bg-slate-50">
+              <th className="text-left p-2 border border-slate-200">Method</th>
+              <th className="p-2 border border-slate-200">IoU</th>
+              <th className="p-2 border border-slate-200">Precision</th>
+              <th className="p-2 border border-slate-200">Recall</th>
+              <th className="p-2 border border-slate-200">F1</th>
+              <th className="p-2 border border-slate-200">FP pixel rate</th>
+              <th className="p-2 border border-slate-200">Normal FP flagged</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ key, m }) => {
+              const fp = cmp.normal_fp_flagged?.[key]
+              const isBest = cmp.best_method === key
+              return (
+                <tr key={key} className={isBest ? 'bg-green-50' : ''}>
+                  <td className="p-2 border border-slate-200 font-medium">
+                    {METHOD_LABELS[key] ?? key}
+                    {isBest && <span className="ml-1 text-green-600">★</span>}
+                  </td>
+                  <td className="p-2 border border-slate-200 text-center">{m!.mean_iou.toFixed(3)}</td>
+                  <td className="p-2 border border-slate-200 text-center">{m!.mean_precision.toFixed(3)}</td>
+                  <td className="p-2 border border-slate-200 text-center">{m!.mean_recall.toFixed(3)}</td>
+                  <td className="p-2 border border-slate-200 text-center font-semibold">{m!.mean_f1.toFixed(3)}</td>
+                  <td className="p-2 border border-slate-200 text-center">{m!.mean_fp_rate.toFixed(4)}</td>
+                  <td className="p-2 border border-slate-200 text-center">{fp ? fp.flagged + '/' + fp.checked : '—'}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-xs text-slate-400 mt-2">
+        FP pixel rate = fraction of image pixels falsely marked as defect. Lower is better.
+        Normal FP flagged = images where &gt;1% of pixels were predicted defective.
+      </p>
     </div>
   )
 }

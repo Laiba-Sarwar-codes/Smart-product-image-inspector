@@ -115,10 +115,33 @@ class DatasetInfo(BaseModel):
     val_defective: Optional[int] = None
 
 
+class MethodMetrics(BaseModel):
+    mean_iou: float
+    mean_dice: float
+    mean_precision: float
+    mean_recall: float
+    mean_f1: float
+    mean_fp_rate: float
+    median_iou: float
+    median_f1: float
+    evaluated_samples: int
+
+
+class LocalizationComparison(BaseModel):
+    baseline: Optional[MethodMetrics] = None
+    local_mean_dev: Optional[MethodMetrics] = None
+    gaussian_residual: Optional[MethodMetrics] = None
+    adaptive_threshold: Optional[MethodMetrics] = None
+    best_method: Optional[str] = None
+    normal_fp_flagged: Optional[dict] = None
+    split_policy: Optional[str] = None
+
+
 class MetricsResponse(BaseModel):
     svm: ClassificationMetrics
     random_forest: ClassificationMetrics
     localization: Optional[LocalizationMetrics] = None
+    localization_comparison: Optional[LocalizationComparison] = None
     dataset_info: Optional[DatasetInfo] = None
 
 

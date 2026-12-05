@@ -1,12 +1,14 @@
 import json
 from pathlib import Path
 from fastapi import APIRouter, HTTPException
-from ..schemas.responses import MetricsResponse, ClassificationMetrics, LocalizationMetrics, DatasetInfo
+from ..schemas.responses import (MetricsResponse, ClassificationMetrics, LocalizationMetrics,
+    DatasetInfo, LocalizationComparison, MethodMetrics)
 
 router = APIRouter()
 
 METRICS_PATH = Path(__file__).parent.parent.parent.parent / "results" / "metrics" / "evaluation_results.json"
 LOC_PATH = Path(__file__).parent.parent.parent.parent / "results" / "localization_eval" / "localization_results_train.json"
+CMP_PATH = Path(__file__).parent.parent.parent.parent / "results" / "localization_comparison" / "comparison_results.json"
 
 
 @router.get("/metrics", response_model=MetricsResponse)
@@ -78,9 +80,45 @@ def get_metrics():
             val_defective=d.get("val_defective"),
         )
 
+    cmp = None
+    if CMP_PATH.exists():
+        with open(CMP_PATH) as _f:
+            _cmp = json.load(_f)
+        def _mm(name):
+            m = _cmp["methods"].get(name)
+            if not m:
+                return None
+            a = m["defective_aggregate"]
+            return MethodMetrics(
+                mean_iou=a["iou"]["mean"],
+                mean_dice=a["dice"]["mean"],
+                mean_precision=a["precision"]["mean"],
+                mean_recall=a["recall"]["mean"],
+                mean_f1=a["f1"]["mean"],
+                mean_fp_rate=a["fp_rate"]["mean"],
+                median_iou=a["iou"]["median"],
+                median_f1=a["f1"]["median"],
+                evaluated_samples=m["defective_evaluated"],
+            )
+        fp_flagged = {
+            k: {"flagged": _cmp["methods"][k]["normal_fp_flagged_above_1pct"],
+                "checked": _cmp["methods"][k]["normal_checked"]}
+            for k in _cmp["methods"]
+        }
+        cmp = LocalizationComparison(
+            baseline=_mm("baseline"),
+            local_mean_dev=_mm("local_mean_dev"),
+            gaussian_residual=_mm("gaussian_residual"),
+            adaptive_threshold=_mm("adaptive_threshold"),
+            best_method=_cmp.get("best_method"),
+            normal_fp_flagged=fp_flagged,
+            split_policy=_cmp.get("split_policy", {}).get("test_set"),
+        )
+
     return MetricsResponse(
         svm=parse_cls(data["svm"]),
         random_forest=parse_cls(data["random_forest"]),
         localization=loc,
+        localization_comparison=cmp,
         dataset_info=di,
     )

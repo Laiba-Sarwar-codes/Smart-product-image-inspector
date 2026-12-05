@@ -11,6 +11,12 @@ from ..dip.edge_detection import canny
 from ..dip.thresholding import otsu_threshold
 from ..dip.morphology import closing, opening
 from ..dip.localization import localize_defects
+from ..dip.localization_alt import localize_gaussian_residual as _localize_improved
+
+# Use the improved gaussian-residual method (sigma=35, pct=93, selected on train val split)
+# Original localize_defects is preserved for the DIP pipeline page and backward compat
+def _run_localization(img):
+    return _localize_improved(img, sigma=35.0, threshold_pct=93.0)
 from ..features.hog_extractor import extract_hog_features
 from ..models.predictor import predict
 from ..utils.image_utils import encode_to_base64
@@ -39,7 +45,7 @@ def run_inspection(image_bytes: bytes, filename: str, model: str = "both") -> di
     candidate_mask = np.zeros_like(gray)
 
     if prediction["final_classification"] == "defective":
-        loc = localize_defects(img)
+        loc = _run_localization(img)
         bounding_boxes = [
             {"x": r.x, "y": r.y, "width": r.width, "height": r.height, "area": r.area}
             for r in loc["regions"]
