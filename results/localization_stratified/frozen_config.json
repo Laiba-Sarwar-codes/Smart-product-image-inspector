@@ -1,0 +1,30 @@
+{
+  "method": "gaussian_residual",
+  "params": {
+    "sigma": 45.0,
+    "threshold_pct": 95.0
+  },
+  "selection_criteria": "highest mean F1 on dev split, \u22655% improvement over baseline",
+  "seed": 42,
+  "val_fraction": 0.25,
+  "val_f1": 0.3637195806451613,
+  "dev_f1": 0.27421056521739123,
+  "baseline_dev_f1": 0.05473853260869565,
+  "split_strategy": "stratified random, full training set, seed=42",
+  "test_set_status": "untouched \u2014 not evaluated",
+  "classification_test_exposure": "SVM and RF were evaluated on the official test set once during the ML phase (precision=1.0/0.0, recall=0.036/0.0, F1=0.070/0.0) \u2014 documented in results/metrics/evaluation_results.json. No localization parameters were derived from that evaluation.",
+  "best_params": {
+    "local_mean_dev": {
+      "local_kernel": 61,
+      "threshold_pct": 93.0
+    },
+    "gaussian_residual": {
+      "sigma": 45.0,
+      "threshold_pct": 95.0
+    },
+    "adaptive_threshold": {
+      "block_size": 41,
+      "C": 12
+    }
+  }
+}
