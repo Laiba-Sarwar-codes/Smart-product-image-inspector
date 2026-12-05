@@ -86,6 +86,23 @@ class ClassificationMetrics(BaseModel):
     pr_auc: Optional[float] = None
 
 
+class ImprovedSVMMetrics(BaseModel):
+    """Test-set metrics for the improved SVM with OOF-selected threshold."""
+    accuracy: float
+    precision: float
+    recall: float
+    f1_score: float
+    confusion_matrix: list[list[int]]
+    fp_rate: float
+    roc_auc: float
+    pr_auc: float
+    decision_threshold: float
+    oof_f1: float
+    oof_precision: float
+    oof_recall: float
+    prior_test_exposure: str
+
+
 class LocalizationMetrics(BaseModel):
     mean_iou: float
     mean_dice: float
@@ -140,6 +157,7 @@ class LocalizationComparison(BaseModel):
 class MetricsResponse(BaseModel):
     svm: ClassificationMetrics
     random_forest: ClassificationMetrics
+    improved_svm: Optional[ImprovedSVMMetrics] = None
     localization: Optional[LocalizationMetrics] = None
     localization_comparison: Optional[LocalizationComparison] = None
     dataset_info: Optional[DatasetInfo] = None

@@ -12,14 +12,15 @@ from ..dip.thresholding import otsu_threshold
 from ..dip.morphology import closing, opening
 from ..dip.localization import localize_defects
 from ..dip.localization_alt import localize_gaussian_residual as _localize_improved
+from ..dip.segmentation import detect_contours, draw_bounding_boxes
+from ..features.hog_extractor import extract_hog_features
+from ..models.predictor import predict
+from ..utils.image_utils import encode_to_base64
 
 # Gaussian residual, params frozen after stratified split validation (seed=42, val=25%)
 # sigma=45, threshold_pct=95 selected by stratified val F1; original localize_defects preserved
 def _run_localization(img):
     return _localize_improved(img, sigma=45.0, threshold_pct=95.0)
-from ..features.hog_extractor import extract_hog_features
-from ..models.predictor import predict
-from ..utils.image_utils import encode_to_base64
 
 
 def run_inspection(image_bytes: bytes, filename: str, model: str = "both") -> dict:
@@ -46,13 +47,16 @@ def run_inspection(image_bytes: bytes, filename: str, model: str = "both") -> di
 
     if prediction["final_classification"] == "defective":
         loc = _run_localization(img)
+        candidate_mask = loc["candidate_mask"]
+        # gaussian_residual returns candidate_mask and overlay but not regions —
+        # extract bounding boxes by running contour detection on the mask
+        regions = detect_contours(candidate_mask, min_area=50)
+        overlay = draw_bounding_boxes(loc["overlay"], regions, color=(0, 0, 255))
         bounding_boxes = [
             {"x": r.x, "y": r.y, "width": r.width, "height": r.height, "area": r.area}
-            for r in loc["regions"]
+            for r in regions
         ]
         num_regions = len(bounding_boxes)
-        overlay = loc["overlay"]
-        candidate_mask = loc["candidate_mask"]
 
     return {
         "filename": filename,

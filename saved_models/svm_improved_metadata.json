@@ -1,0 +1,74 @@
+{
+  "model": "svm_improved",
+  "sklearn_version": "1.5.2",
+  "python_version": "3.11.14",
+  "kernel": "rbf",
+  "C": 1.0,
+  "gamma": "scale",
+  "class_weight": "balanced",
+  "decision_threshold": -0.560493567323946,
+  "threshold_selection_method": "5-fold stratified OOF best-F1 on official training split",
+  "threshold_selection_no_test_used": true,
+  "seed": 42,
+  "train_samples": 2331,
+  "train_defective": 246,
+  "hog_config": {
+    "image_size": [
+      128,
+      128
+    ],
+    "orientations": 9,
+    "pixels_per_cell": [
+      8,
+      8
+    ],
+    "cells_per_block": [
+      2,
+      2
+    ],
+    "block_norm": "L2-Hys"
+  },
+  "feature_length": 8100,
+  "oof_metrics": {
+    "f1": 0.373984,
+    "precision": 0.373984,
+    "recall": 0.373984,
+    "pr_auc": 0.37889,
+    "roc_auc": 0.707118,
+    "confusion_matrix": [
+      [
+        1931,
+        154
+      ],
+      [
+        154,
+        92
+      ]
+    ]
+  },
+  "test_metrics": {
+    "accuracy": 0.871514,
+    "precision": 0.405941,
+    "recall": 0.372727,
+    "f1": 0.388626,
+    "fp_rate": 0.067114,
+    "roc_auc": 0.706925,
+    "pr_auc": 0.390709,
+    "confusion_matrix": [
+      [
+        834,
+        60
+      ],
+      [
+        69,
+        41
+      ]
+    ],
+    "threshold_used": -0.560493567323946,
+    "prior_exposure": "Test set evaluated once previously for baseline SVM (recall=0.036). No test-set information used in threshold selection."
+  },
+  "label_map": {
+    "0": "normal",
+    "1": "defective"
+  }
+}

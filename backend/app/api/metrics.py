@@ -2,13 +2,14 @@ import json
 from pathlib import Path
 from fastapi import APIRouter, HTTPException
 from ..schemas.responses import (MetricsResponse, ClassificationMetrics, LocalizationMetrics,
-    DatasetInfo, LocalizationComparison, MethodMetrics)
+    DatasetInfo, LocalizationComparison, MethodMetrics, ImprovedSVMMetrics)
 
 router = APIRouter()
 
-METRICS_PATH = Path(__file__).parent.parent.parent.parent / "results" / "metrics" / "evaluation_results.json"
-LOC_PATH = Path(__file__).parent.parent.parent.parent / "results" / "localization_eval" / "localization_results_train.json"
-CMP_PATH = Path(__file__).parent.parent.parent.parent / "results" / "localization_comparison" / "comparison_results.json"
+METRICS_PATH    = Path(__file__).parent.parent.parent.parent / "results" / "metrics" / "evaluation_results.json"
+LOC_PATH        = Path(__file__).parent.parent.parent.parent / "results" / "localization_eval" / "localization_results_train.json"
+CMP_PATH        = Path(__file__).parent.parent.parent.parent / "results" / "localization_comparison" / "comparison_results.json"
+IMPROVED_META   = Path(__file__).parent.parent.parent.parent / "saved_models" / "svm_improved_metadata.json"
 
 
 @router.get("/metrics", response_model=MetricsResponse)
@@ -35,6 +36,30 @@ def get_metrics():
             pr_auc=d.get("pr_auc"),
         )
 
+    # Improved SVM — load from model metadata if available
+    improved_svm = None
+    if IMPROVED_META.exists():
+        with open(IMPROVED_META) as f:
+            im = json.load(f)
+        tm = im.get("test_metrics", {})
+        oof = im.get("oof_metrics", {})
+        if tm and oof:
+            improved_svm = ImprovedSVMMetrics(
+                accuracy=tm["accuracy"],
+                precision=tm["precision"],
+                recall=tm["recall"],
+                f1_score=tm["f1"],
+                confusion_matrix=tm["confusion_matrix"],
+                fp_rate=tm["fp_rate"],
+                roc_auc=tm["roc_auc"],
+                pr_auc=tm["pr_auc"],
+                decision_threshold=tm["threshold_used"],
+                oof_f1=oof["f1"],
+                oof_precision=oof["precision"],
+                oof_recall=oof["recall"],
+                prior_test_exposure=tm.get("prior_exposure", ""),
+            )
+
     loc = None
     if "localization" in data:
         ld = data["localization"]
@@ -43,7 +68,6 @@ def get_metrics():
             mean_dice=ld["mean_dice"],
             evaluated_samples=ld["evaluated_samples"],
         )
-    # Load full localization evaluation results when available
     if loc is None and LOC_PATH.exists():
         with open(LOC_PATH) as _f:
             _loc = json.load(_f)["summary"]
@@ -118,6 +142,7 @@ def get_metrics():
     return MetricsResponse(
         svm=parse_cls(data["svm"]),
         random_forest=parse_cls(data["random_forest"]),
+        improved_svm=improved_svm,
         localization=loc,
         localization_comparison=cmp,
         dataset_info=di,

@@ -1,0 +1,2194 @@
+{
+  "frozen_method": "gaussian_residual",
+  "frozen_params": {
+    "sigma": 45.0,
+    "threshold_pct": 95.0
+  },
+  "prior_test_exposure": "SVM and RF were evaluated on the official test set once during the ML phase (precision=1.0/0.0, recall=0.036/0.0, F1=0.070/0.0) \u2014 documented in results/metrics/evaluation_results.json. No localization parameters were derived from that evaluation.",
+  "test_split": {
+    "total": 1004,
+    "defective": 110,
+    "normal": 894
+  },
+  "classification_metrics": {
+    "svm": {
+      "accuracy": 0.8944223107569721,
+      "precision": 1.0,
+      "recall": 0.03636363636363636,
+      "f1_score": 0.07017543859649122,
+      "defective_recall": 0.03636363636363636
+    },
+    "rf": {
+      "accuracy": 0.8904382470119522,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "defective_recall": 0.0
+    }
+  },
+  "localization_independent": {
+    "aggregate": {
+      "iou": {
+        "mean": 0.17459485454545454,
+        "median": 0.1387675,
+        "std": 0.14809548139260062,
+        "min": 0.0,
+        "max": 0.679035
+      },
+      "dice": {
+        "mean": 0.2723504,
+        "median": 0.24371549999999997,
+        "std": 0.19953353037413857,
+        "min": 0.0,
+        "max": 0.80884
+      },
+      "precision": {
+        "mean": 0.5175134818181818,
+        "median": 0.543507,
+        "std": 0.2938361214599895,
+        "min": 0.0,
+        "max": 0.979579
+      },
+      "recall": {
+        "mean": 0.2191053636363636,
+        "median": 0.1920315,
+        "std": 0.17713393183924814,
+        "min": 0.0,
+        "max": 0.779553
+      },
+      "f1": {
+        "mean": 0.2723504,
+        "median": 0.24371549999999997,
+        "std": 0.19953353037413857,
+        "min": 0.0,
+        "max": 0.80884
+      },
+      "fp_rate": {
+        "mean": 0.0024093090909090903,
+        "median": 0.0020819999999999996,
+        "std": 0.0015661077099000133,
+        "min": 0.000455,
+        "max": 0.008161
+      },
+      "fn_rate": {
+        "mean": 0.7808946363636362,
+        "median": 0.8079685,
+        "std": 0.17713393183924814,
+        "min": 0.220447,
+        "max": 1.0
+      }
+    },
+    "per_image": [
+      {
+        "part_id": "20042",
+        "timing_ms": 9.99,
+        "iou": 0.306596,
+        "dice": 0.469305,
+        "precision": 0.785563,
+        "recall": 0.334599,
+        "f1": 0.469305,
+        "fp_rate": 0.00371,
+        "fn_rate": 0.665401
+      },
+      {
+        "part_id": "20056",
+        "timing_ms": 7.49,
+        "iou": 0.442714,
+        "dice": 0.613724,
+        "precision": 0.772816,
+        "recall": 0.508951,
+        "f1": 0.613724,
+        "fp_rate": 0.001587,
+        "fn_rate": 0.491049
+      },
+      {
+        "part_id": "20068",
+        "timing_ms": 7.0,
+        "iou": 0.018234,
+        "dice": 0.035815,
+        "precision": 0.096774,
+        "recall": 0.021973,
+        "f1": 0.035815,
+        "fp_rate": 0.003301,
+        "fn_rate": 0.978027
+      },
+      {
+        "part_id": "20084",
+        "timing_ms": 6.59,
+        "iou": 0.180475,
+        "dice": 0.305766,
+        "precision": 0.735369,
+        "recall": 0.19301,
+        "f1": 0.305766,
+        "fp_rate": 0.0022,
+        "fn_rate": 0.80699
+      },
+      {
+        "part_id": "20095",
+        "timing_ms": 7.63,
+        "iou": 0.08751,
+        "dice": 0.160937,
+        "precision": 0.508961,
+        "recall": 0.09558,
+        "f1": 0.160937,
+        "fp_rate": 0.002844,
+        "fn_rate": 0.90442
+      },
+      {
+        "part_id": "20099",
+        "timing_ms": 6.48,
+        "iou": 0.461244,
+        "dice": 0.631303,
+        "precision": 0.829961,
+        "recall": 0.509379,
+        "f1": 0.631303,
+        "fp_rate": 0.002768,
+        "fn_rate": 0.490621
+      },
+      {
+        "part_id": "20117",
+        "timing_ms": 7.3,
+        "iou": 0.337036,
+        "dice": 0.504154,
+        "precision": 0.885561,
+        "recall": 0.352384,
+        "f1": 0.504154,
+        "fp_rate": 0.001032,
+        "fn_rate": 0.647616
+      },
+      {
+        "part_id": "20118",
+        "timing_ms": 7.1,
+        "iou": 0.066124,
+        "dice": 0.124045,
+        "precision": 0.556619,
+        "recall": 0.0698,
+        "f1": 0.124045,
+        "fp_rate": 0.001973,
+        "fn_rate": 0.9302
+      },
+      {
+        "part_id": "20121",
+        "timing_ms": 6.47,
+        "iou": 0.088036,
+        "dice": 0.161826,
+        "precision": 0.5,
+        "recall": 0.096535,
+        "f1": 0.161826,
+        "fp_rate": 0.004522,
+        "fn_rate": 0.903465
+      },
+      {
+        "part_id": "20125",
+        "timing_ms": 6.99,
+        "iou": 0.203673,
+        "dice": 0.33842,
+        "precision": 0.619876,
+        "recall": 0.232743,
+        "f1": 0.33842,
+        "fp_rate": 0.002087,
+        "fn_rate": 0.767257
+      },
+      {
+        "part_id": "20129",
+        "timing_ms": 5.85,
+        "iou": 0.284951,
+        "dice": 0.44352,
+        "precision": 0.776699,
+        "recall": 0.310378,
+        "f1": 0.44352,
+        "fp_rate": 0.001308,
+        "fn_rate": 0.689622
+      },
+      {
+        "part_id": "20130",
+        "timing_ms": 7.0,
+        "iou": 0.39245,
+        "dice": 0.563683,
+        "precision": 0.818722,
+        "recall": 0.429797,
+        "f1": 0.563683,
+        "fp_rate": 0.000847,
+        "fn_rate": 0.570203
+      },
+      {
+        "part_id": "20139",
+        "timing_ms": 6.69,
+        "iou": 0.144578,
+        "dice": 0.252632,
+        "precision": 0.364865,
+        "recall": 0.193202,
+        "f1": 0.252632,
+        "fp_rate": 0.001411,
+        "fn_rate": 0.806798
+      },
+      {
+        "part_id": "20141",
+        "timing_ms": 6.1,
+        "iou": 0.01801,
+        "dice": 0.035383,
+        "precision": 0.215017,
+        "recall": 0.019278,
+        "f1": 0.035383,
+        "fp_rate": 0.001639,
+        "fn_rate": 0.980722
+      },
+      {
+        "part_id": "20142",
+        "timing_ms": 6.74,
+        "iou": 0.235294,
+        "dice": 0.380952,
+        "precision": 0.78169,
+        "recall": 0.251843,
+        "f1": 0.380952,
+        "fp_rate": 0.00086,
+        "fn_rate": 0.748157
+      },
+      {
+        "part_id": "20155",
+        "timing_ms": 6.58,
+        "iou": 0.086957,
+        "dice": 0.16,
+        "precision": 0.328173,
+        "recall": 0.105788,
+        "f1": 0.16,
+        "fp_rate": 0.001501,
+        "fn_rate": 0.894212
+      },
+      {
+        "part_id": "20158",
+        "timing_ms": 6.22,
+        "iou": 0.043868,
+        "dice": 0.084048,
+        "precision": 0.818182,
+        "recall": 0.044299,
+        "f1": 0.084048,
+        "fp_rate": 0.00133,
+        "fn_rate": 0.955701
+      },
+      {
+        "part_id": "20159",
+        "timing_ms": 6.57,
+        "iou": 0.027446,
+        "dice": 0.053426,
+        "precision": 0.216981,
+        "recall": 0.030464,
+        "f1": 0.053426,
+        "fp_rate": 0.000567,
+        "fn_rate": 0.969536
+      },
+      {
+        "part_id": "20172",
+        "timing_ms": 6.57,
+        "iou": 0.112519,
+        "dice": 0.202278,
+        "precision": 0.469551,
+        "recall": 0.128905,
+        "f1": 0.202278,
+        "fp_rate": 0.002331,
+        "fn_rate": 0.871095
+      },
+      {
+        "part_id": "20175",
+        "timing_ms": 6.87,
+        "iou": 0.679035,
+        "dice": 0.80884,
+        "precision": 0.840413,
+        "recall": 0.779553,
+        "f1": 0.80884,
+        "fp_rate": 0.001004,
+        "fn_rate": 0.220447
+      },
+      {
+        "part_id": "20177",
+        "timing_ms": 8.51,
+        "iou": 0.17779,
+        "dice": 0.301904,
+        "precision": 0.243628,
+        "recall": 0.396825,
+        "f1": 0.301904,
+        "fp_rate": 0.006818,
+        "fn_rate": 0.603175
+      },
+      {
+        "part_id": "20190",
+        "timing_ms": 7.79,
+        "iou": 0.333269,
+        "dice": 0.499927,
+        "precision": 0.854374,
+        "recall": 0.35334,
+        "f1": 0.499927,
+        "fp_rate": 0.002004,
+        "fn_rate": 0.64666
+      },
+      {
+        "part_id": "20193",
+        "timing_ms": 7.21,
+        "iou": 0.008544,
+        "dice": 0.016943,
+        "precision": 0.50266,
+        "recall": 0.008617,
+        "f1": 0.016943,
+        "fp_rate": 0.003681,
+        "fn_rate": 0.991383
+      },
+      {
+        "part_id": "20204",
+        "timing_ms": 8.27,
+        "iou": 0.236538,
+        "dice": 0.382582,
+        "precision": 0.736527,
+        "recall": 0.258403,
+        "f1": 0.382582,
+        "fp_rate": 0.002742,
+        "fn_rate": 0.741597
+      },
+      {
+        "part_id": "20209",
+        "timing_ms": 7.39,
+        "iou": 0.15819,
+        "dice": 0.273167,
+        "precision": 0.937609,
+        "recall": 0.159873,
+        "f1": 0.273167,
+        "fp_rate": 0.000807,
+        "fn_rate": 0.840127
+      },
+      {
+        "part_id": "20217",
+        "timing_ms": 6.9,
+        "iou": 0.115491,
+        "dice": 0.207068,
+        "precision": 0.55615,
+        "recall": 0.127217,
+        "f1": 0.207068,
+        "fp_rate": 0.00114,
+        "fn_rate": 0.872783
+      },
+      {
+        "part_id": "20228",
+        "timing_ms": 7.76,
+        "iou": 0.198347,
+        "dice": 0.331034,
+        "precision": 0.236453,
+        "recall": 0.551724,
+        "f1": 0.331034,
+        "fp_rate": 0.001061,
+        "fn_rate": 0.448276
+      },
+      {
+        "part_id": "20231",
+        "timing_ms": 7.0,
+        "iou": 0.066365,
+        "dice": 0.12447,
+        "precision": 0.071197,
+        "recall": 0.494382,
+        "f1": 0.12447,
+        "fp_rate": 0.007932,
+        "fn_rate": 0.505618
+      },
+      {
+        "part_id": "20236",
+        "timing_ms": 8.17,
+        "iou": 0.019048,
+        "dice": 0.037383,
+        "precision": 0.043636,
+        "recall": 0.032698,
+        "f1": 0.037383,
+        "fp_rate": 0.001809,
+        "fn_rate": 0.967302
+      },
+      {
+        "part_id": "20246",
+        "timing_ms": 6.65,
+        "iou": 0.519726,
+        "dice": 0.683973,
+        "precision": 0.712941,
+        "recall": 0.657267,
+        "f1": 0.683973,
+        "fp_rate": 0.002603,
+        "fn_rate": 0.342733
+      },
+      {
+        "part_id": "20259",
+        "timing_ms": 6.39,
+        "iou": 0.049149,
+        "dice": 0.093694,
+        "precision": 0.112069,
+        "recall": 0.080495,
+        "f1": 0.093694,
+        "fp_rate": 0.001448,
+        "fn_rate": 0.919505
+      },
+      {
+        "part_id": "20264",
+        "timing_ms": 6.7,
+        "iou": 0.212739,
+        "dice": 0.35084,
+        "precision": 0.670732,
+        "recall": 0.237547,
+        "f1": 0.35084,
+        "fp_rate": 0.002894,
+        "fn_rate": 0.762453
+      },
+      {
+        "part_id": "20275",
+        "timing_ms": 7.79,
+        "iou": 0.156091,
+        "dice": 0.270033,
+        "precision": 0.180088,
+        "recall": 0.539474,
+        "f1": 0.270033,
+        "fp_rate": 0.003737,
+        "fn_rate": 0.460526
+      },
+      {
+        "part_id": "20281",
+        "timing_ms": 8.56,
+        "iou": 0.016056,
+        "dice": 0.031605,
+        "precision": 0.135889,
+        "recall": 0.017882,
+        "f1": 0.031605,
+        "fp_rate": 0.001688,
+        "fn_rate": 0.982118
+      },
+      {
+        "part_id": "20295",
+        "timing_ms": 6.11,
+        "iou": 0.34087,
+        "dice": 0.508431,
+        "precision": 0.547486,
+        "recall": 0.474576,
+        "f1": 0.508431,
+        "fp_rate": 0.00338,
+        "fn_rate": 0.525424
+      },
+      {
+        "part_id": "20297",
+        "timing_ms": 7.56,
+        "iou": 0.130435,
+        "dice": 0.230769,
+        "precision": 0.22963,
+        "recall": 0.23192,
+        "f1": 0.230769,
+        "fp_rate": 0.002056,
+        "fn_rate": 0.76808
+      },
+      {
+        "part_id": "20319",
+        "timing_ms": 6.87,
+        "iou": 0.308753,
+        "dice": 0.471827,
+        "precision": 0.549693,
+        "recall": 0.413284,
+        "f1": 0.471827,
+        "fp_rate": 0.002527,
+        "fn_rate": 0.586716
+      },
+      {
+        "part_id": "20334",
+        "timing_ms": 6.27,
+        "iou": 0.119516,
+        "dice": 0.213514,
+        "precision": 0.844388,
+        "recall": 0.122208,
+        "f1": 0.213514,
+        "fp_rate": 0.000871,
+        "fn_rate": 0.877792
+      },
+      {
+        "part_id": "20378",
+        "timing_ms": 6.4,
+        "iou": 0.375622,
+        "dice": 0.546112,
+        "precision": 0.808447,
+        "recall": 0.412318,
+        "f1": 0.546112,
+        "fp_rate": 0.002218,
+        "fn_rate": 0.587682
+      },
+      {
+        "part_id": "20392",
+        "timing_ms": 7.35,
+        "iou": 0.055767,
+        "dice": 0.105643,
+        "precision": 0.468524,
+        "recall": 0.059533,
+        "f1": 0.105643,
+        "fp_rate": 0.003673,
+        "fn_rate": 0.940467
+      },
+      {
+        "part_id": "20403",
+        "timing_ms": 6.48,
+        "iou": 0.029176,
+        "dice": 0.056697,
+        "precision": 0.77193,
+        "recall": 0.029429,
+        "f1": 0.056697,
+        "fp_rate": 0.001,
+        "fn_rate": 0.970571
+      },
+      {
+        "part_id": "20416",
+        "timing_ms": 6.5,
+        "iou": 0.097118,
+        "dice": 0.177042,
+        "precision": 0.891076,
+        "recall": 0.098285,
+        "f1": 0.177042,
+        "fp_rate": 0.001329,
+        "fn_rate": 0.901715
+      },
+      {
+        "part_id": "20426",
+        "timing_ms": 6.8,
+        "iou": 0.022099,
+        "dice": 0.043243,
+        "precision": 0.079051,
+        "recall": 0.029762,
+        "f1": 0.043243,
+        "fp_rate": 0.001604,
+        "fn_rate": 0.970238
+      },
+      {
+        "part_id": "20428",
+        "timing_ms": 7.19,
+        "iou": 0.18112,
+        "dice": 0.306691,
+        "precision": 0.468085,
+        "recall": 0.228058,
+        "f1": 0.306691,
+        "fp_rate": 0.002548,
+        "fn_rate": 0.771942
+      },
+      {
+        "part_id": "20434",
+        "timing_ms": 6.92,
+        "iou": 0.493717,
+        "dice": 0.661059,
+        "precision": 0.839937,
+        "recall": 0.544993,
+        "f1": 0.661059,
+        "fp_rate": 0.002144,
+        "fn_rate": 0.455007
+      },
+      {
+        "part_id": "20439",
+        "timing_ms": 7.08,
+        "iou": 0.016302,
+        "dice": 0.032081,
+        "precision": 0.228117,
+        "recall": 0.017253,
+        "f1": 0.032081,
+        "fp_rate": 0.004338,
+        "fn_rate": 0.982747
+      },
+      {
+        "part_id": "20452",
+        "timing_ms": 6.74,
+        "iou": 0.240912,
+        "dice": 0.388282,
+        "precision": 0.583582,
+        "recall": 0.290923,
+        "f1": 0.388282,
+        "fp_rate": 0.001924,
+        "fn_rate": 0.709077
+      },
+      {
+        "part_id": "20457",
+        "timing_ms": 7.19,
+        "iou": 0.164033,
+        "dice": 0.281835,
+        "precision": 0.862604,
+        "recall": 0.168434,
+        "f1": 0.281835,
+        "fp_rate": 0.001808,
+        "fn_rate": 0.831566
+      },
+      {
+        "part_id": "20465",
+        "timing_ms": 5.97,
+        "iou": 0.020712,
+        "dice": 0.040584,
+        "precision": 0.224852,
+        "recall": 0.022305,
+        "f1": 0.040584,
+        "fp_rate": 0.003045,
+        "fn_rate": 0.977695
+      },
+      {
+        "part_id": "20486",
+        "timing_ms": 6.06,
+        "iou": 0.104158,
+        "dice": 0.188665,
+        "precision": 0.228752,
+        "recall": 0.160533,
+        "f1": 0.188665,
+        "fp_rate": 0.005957,
+        "fn_rate": 0.839467
+      },
+      {
+        "part_id": "20487",
+        "timing_ms": 7.15,
+        "iou": 0.152999,
+        "dice": 0.265394,
+        "precision": 0.341523,
+        "recall": 0.217018,
+        "f1": 0.265394,
+        "fp_rate": 0.003616,
+        "fn_rate": 0.782982
+      },
+      {
+        "part_id": "20502",
+        "timing_ms": 7.11,
+        "iou": 0.018484,
+        "dice": 0.036297,
+        "precision": 0.729911,
+        "recall": 0.018611,
+        "f1": 0.036297,
+        "fp_rate": 0.000911,
+        "fn_rate": 0.981389
+      },
+      {
+        "part_id": "20517",
+        "timing_ms": 6.74,
+        "iou": 0.374108,
+        "dice": 0.54451,
+        "precision": 0.903418,
+        "recall": 0.389694,
+        "f1": 0.54451,
+        "fp_rate": 0.002307,
+        "fn_rate": 0.610306
+      },
+      {
+        "part_id": "20523",
+        "timing_ms": 7.1,
+        "iou": 0.078719,
+        "dice": 0.145949,
+        "precision": 0.177177,
+        "recall": 0.12408,
+        "f1": 0.145949,
+        "fp_rate": 0.003735,
+        "fn_rate": 0.87592
+      },
+      {
+        "part_id": "20535",
+        "timing_ms": 7.33,
+        "iou": 0.472301,
+        "dice": 0.641582,
+        "precision": 0.829412,
+        "recall": 0.523116,
+        "f1": 0.641582,
+        "fp_rate": 0.002655,
+        "fn_rate": 0.476884
+      },
+      {
+        "part_id": "20543",
+        "timing_ms": 6.98,
+        "iou": 0.408708,
+        "dice": 0.580259,
+        "precision": 0.738579,
+        "recall": 0.477833,
+        "f1": 0.580259,
+        "fp_rate": 0.000698,
+        "fn_rate": 0.522167
+      },
+      {
+        "part_id": "20544",
+        "timing_ms": 7.41,
+        "iou": 0.0,
+        "dice": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fp_rate": 0.001572,
+        "fn_rate": 1.0
+      },
+      {
+        "part_id": "20546",
+        "timing_ms": 6.96,
+        "iou": 0.095978,
+        "dice": 0.175146,
+        "precision": 0.124851,
+        "recall": 0.293296,
+        "f1": 0.175146,
+        "fp_rate": 0.004969,
+        "fn_rate": 0.706704
+      },
+      {
+        "part_id": "20561",
+        "timing_ms": 6.18,
+        "iou": 0.507302,
+        "dice": 0.673126,
+        "precision": 0.875873,
+        "recall": 0.546599,
+        "f1": 0.673126,
+        "fp_rate": 0.002228,
+        "fn_rate": 0.453401
+      },
+      {
+        "part_id": "20564",
+        "timing_ms": 7.12,
+        "iou": 0.006699,
+        "dice": 0.013308,
+        "precision": 0.018229,
+        "recall": 0.010479,
+        "f1": 0.013308,
+        "fp_rate": 0.002653,
+        "fn_rate": 0.989521
+      },
+      {
+        "part_id": "20587",
+        "timing_ms": 7.39,
+        "iou": 0.352508,
+        "dice": 0.521266,
+        "precision": 0.760787,
+        "recall": 0.39645,
+        "f1": 0.521266,
+        "fp_rate": 0.002129,
+        "fn_rate": 0.60355
+      },
+      {
+        "part_id": "20599",
+        "timing_ms": 7.08,
+        "iou": 0.190085,
+        "dice": 0.319448,
+        "precision": 0.679621,
+        "recall": 0.208794,
+        "f1": 0.319448,
+        "fp_rate": 0.002383,
+        "fn_rate": 0.791206
+      },
+      {
+        "part_id": "20600",
+        "timing_ms": 6.93,
+        "iou": 0.318204,
+        "dice": 0.482785,
+        "precision": 0.617021,
+        "recall": 0.39652,
+        "f1": 0.482785,
+        "fp_rate": 0.005394,
+        "fn_rate": 0.60348
+      },
+      {
+        "part_id": "20624",
+        "timing_ms": 6.61,
+        "iou": 0.023587,
+        "dice": 0.046087,
+        "precision": 0.188612,
+        "recall": 0.026251,
+        "f1": 0.046087,
+        "fp_rate": 0.003172,
+        "fn_rate": 0.973749
+      },
+      {
+        "part_id": "20625",
+        "timing_ms": 6.48,
+        "iou": 0.000252,
+        "dice": 0.000504,
+        "precision": 0.001437,
+        "recall": 0.000306,
+        "f1": 0.000504,
+        "fp_rate": 0.004752,
+        "fn_rate": 0.999694
+      },
+      {
+        "part_id": "20632",
+        "timing_ms": 6.35,
+        "iou": 0.074602,
+        "dice": 0.138846,
+        "precision": 0.216019,
+        "recall": 0.102299,
+        "f1": 0.138846,
+        "fp_rate": 0.00221,
+        "fn_rate": 0.897701
+      },
+      {
+        "part_id": "20640",
+        "timing_ms": 6.61,
+        "iou": 0.041284,
+        "dice": 0.079295,
+        "precision": 0.333333,
+        "recall": 0.045,
+        "f1": 0.079295,
+        "fp_rate": 0.000757,
+        "fn_rate": 0.955
+      },
+      {
+        "part_id": "20646",
+        "timing_ms": 6.26,
+        "iou": 0.342164,
+        "dice": 0.509869,
+        "precision": 0.885135,
+        "recall": 0.358063,
+        "f1": 0.509869,
+        "fp_rate": 0.000848,
+        "fn_rate": 0.641937
+      },
+      {
+        "part_id": "20660",
+        "timing_ms": 6.34,
+        "iou": 0.420579,
+        "dice": 0.592123,
+        "precision": 0.740358,
+        "recall": 0.493346,
+        "f1": 0.592123,
+        "fp_rate": 0.002631,
+        "fn_rate": 0.506654
+      },
+      {
+        "part_id": "20665",
+        "timing_ms": 6.94,
+        "iou": 0.131539,
+        "dice": 0.232496,
+        "precision": 0.757971,
+        "recall": 0.137306,
+        "f1": 0.232496,
+        "fp_rate": 0.001175,
+        "fn_rate": 0.862694
+      },
+      {
+        "part_id": "20667",
+        "timing_ms": 6.74,
+        "iou": 0.133613,
+        "dice": 0.23573,
+        "precision": 0.343413,
+        "recall": 0.179458,
+        "f1": 0.23573,
+        "fp_rate": 0.002096,
+        "fn_rate": 0.820542
+      },
+      {
+        "part_id": "20669",
+        "timing_ms": 6.08,
+        "iou": 0.11939,
+        "dice": 0.213313,
+        "precision": 0.851107,
+        "recall": 0.121937,
+        "f1": 0.213313,
+        "fp_rate": 0.001044,
+        "fn_rate": 0.878063
+      },
+      {
+        "part_id": "20671",
+        "timing_ms": 5.88,
+        "iou": 0.005718,
+        "dice": 0.011371,
+        "precision": 0.29096,
+        "recall": 0.005799,
+        "f1": 0.011371,
+        "fp_rate": 0.002388,
+        "fn_rate": 0.994201
+      },
+      {
+        "part_id": "20672",
+        "timing_ms": 6.58,
+        "iou": 0.174346,
+        "dice": 0.296924,
+        "precision": 0.262618,
+        "recall": 0.341538,
+        "f1": 0.296924,
+        "fp_rate": 0.006386,
+        "fn_rate": 0.658462
+      },
+      {
+        "part_id": "20682",
+        "timing_ms": 6.78,
+        "iou": 0.045787,
+        "dice": 0.087565,
+        "precision": 0.32793,
+        "recall": 0.050528,
+        "f1": 0.087565,
+        "fp_rate": 0.008029,
+        "fn_rate": 0.949472
+      },
+      {
+        "part_id": "20685",
+        "timing_ms": 6.54,
+        "iou": 0.351011,
+        "dice": 0.519627,
+        "precision": 0.911874,
+        "recall": 0.363337,
+        "f1": 0.519627,
+        "fp_rate": 0.001556,
+        "fn_rate": 0.636663
+      },
+      {
+        "part_id": "20724",
+        "timing_ms": 7.23,
+        "iou": 0.138696,
+        "dice": 0.243605,
+        "precision": 0.68022,
+        "recall": 0.14837,
+        "f1": 0.243605,
+        "fp_rate": 0.002047,
+        "fn_rate": 0.85163
+      },
+      {
+        "part_id": "20738",
+        "timing_ms": 7.6,
+        "iou": 0.138839,
+        "dice": 0.243826,
+        "precision": 0.446154,
+        "recall": 0.167751,
+        "f1": 0.243826,
+        "fp_rate": 0.00192,
+        "fn_rate": 0.832249
+      },
+      {
+        "part_id": "20744",
+        "timing_ms": 6.99,
+        "iou": 0.002968,
+        "dice": 0.005919,
+        "precision": 0.041284,
+        "recall": 0.003188,
+        "f1": 0.005919,
+        "fp_rate": 0.001467,
+        "fn_rate": 0.996812
+      },
+      {
+        "part_id": "20747",
+        "timing_ms": 6.26,
+        "iou": 0.121727,
+        "dice": 0.217035,
+        "precision": 0.33758,
+        "recall": 0.159928,
+        "f1": 0.217035,
+        "fp_rate": 0.003689,
+        "fn_rate": 0.840072
+      },
+      {
+        "part_id": "20754",
+        "timing_ms": 6.22,
+        "iou": 0.120588,
+        "dice": 0.215223,
+        "precision": 0.221622,
+        "recall": 0.209184,
+        "f1": 0.215223,
+        "fp_rate": 0.002194,
+        "fn_rate": 0.790816
+      },
+      {
+        "part_id": "20765",
+        "timing_ms": 6.15,
+        "iou": 0.248125,
+        "dice": 0.397596,
+        "precision": 0.686851,
+        "recall": 0.279774,
+        "f1": 0.397596,
+        "fp_rate": 0.001281,
+        "fn_rate": 0.720226
+      },
+      {
+        "part_id": "20772",
+        "timing_ms": 6.64,
+        "iou": 0.019295,
+        "dice": 0.037859,
+        "precision": 0.251445,
+        "recall": 0.020471,
+        "f1": 0.037859,
+        "fp_rate": 0.001809,
+        "fn_rate": 0.979529
+      },
+      {
+        "part_id": "20784",
+        "timing_ms": 7.2,
+        "iou": 0.009059,
+        "dice": 0.017955,
+        "precision": 0.252604,
+        "recall": 0.009308,
+        "f1": 0.017955,
+        "fp_rate": 0.002077,
+        "fn_rate": 0.990692
+      },
+      {
+        "part_id": "20785",
+        "timing_ms": 6.94,
+        "iou": 0.238219,
+        "dice": 0.384777,
+        "precision": 0.836647,
+        "recall": 0.24984,
+        "f1": 0.384777,
+        "fp_rate": 0.002176,
+        "fn_rate": 0.75016
+      },
+      {
+        "part_id": "20801",
+        "timing_ms": 6.78,
+        "iou": 0.031343,
+        "dice": 0.060781,
+        "precision": 0.080153,
+        "recall": 0.048951,
+        "f1": 0.060781,
+        "fp_rate": 0.001704,
+        "fn_rate": 0.951049
+      },
+      {
+        "part_id": "20804",
+        "timing_ms": 6.87,
+        "iou": 0.234808,
+        "dice": 0.380315,
+        "precision": 0.920177,
+        "recall": 0.23969,
+        "f1": 0.380315,
+        "fp_rate": 0.001312,
+        "fn_rate": 0.76031
+      },
+      {
+        "part_id": "20816",
+        "timing_ms": 6.64,
+        "iou": 0.160326,
+        "dice": 0.276347,
+        "precision": 0.239837,
+        "recall": 0.325967,
+        "f1": 0.276347,
+        "fp_rate": 0.00127,
+        "fn_rate": 0.674033
+      },
+      {
+        "part_id": "20821",
+        "timing_ms": 6.89,
+        "iou": 0.066064,
+        "dice": 0.12394,
+        "precision": 0.407725,
+        "recall": 0.073077,
+        "f1": 0.12394,
+        "fp_rate": 0.00094,
+        "fn_rate": 0.926923
+      },
+      {
+        "part_id": "20827",
+        "timing_ms": 6.97,
+        "iou": 0.272684,
+        "dice": 0.428518,
+        "precision": 0.678824,
+        "recall": 0.313077,
+        "f1": 0.428518,
+        "fp_rate": 0.001875,
+        "fn_rate": 0.686923
+      },
+      {
+        "part_id": "20829",
+        "timing_ms": 6.9,
+        "iou": 0.073355,
+        "dice": 0.136683,
+        "precision": 0.167076,
+        "recall": 0.115646,
+        "f1": 0.136683,
+        "fp_rate": 0.002411,
+        "fn_rate": 0.884354
+      },
+      {
+        "part_id": "20834",
+        "timing_ms": 7.57,
+        "iou": 0.542538,
+        "dice": 0.703435,
+        "precision": 0.97918,
+        "recall": 0.548869,
+        "f1": 0.703435,
+        "fp_rate": 0.000455,
+        "fn_rate": 0.451131
+      },
+      {
+        "part_id": "20848",
+        "timing_ms": 6.88,
+        "iou": 0.224989,
+        "dice": 0.367332,
+        "precision": 0.828475,
+        "recall": 0.235981,
+        "f1": 0.367332,
+        "fp_rate": 0.002919,
+        "fn_rate": 0.764019
+      },
+      {
+        "part_id": "20857",
+        "timing_ms": 7.27,
+        "iou": 0.278399,
+        "dice": 0.435543,
+        "precision": 0.91103,
+        "recall": 0.286179,
+        "f1": 0.435543,
+        "fp_rate": 0.001014,
+        "fn_rate": 0.713821
+      },
+      {
+        "part_id": "20870",
+        "timing_ms": 6.98,
+        "iou": 0.085906,
+        "dice": 0.158219,
+        "precision": 0.727524,
+        "recall": 0.088761,
+        "f1": 0.158219,
+        "fp_rate": 0.001392,
+        "fn_rate": 0.911239
+      },
+      {
+        "part_id": "20881",
+        "timing_ms": 6.59,
+        "iou": 0.068119,
+        "dice": 0.12755,
+        "precision": 0.811475,
+        "recall": 0.069215,
+        "f1": 0.12755,
+        "fp_rate": 0.001008,
+        "fn_rate": 0.930785
+      },
+      {
+        "part_id": "20882",
+        "timing_ms": 9.13,
+        "iou": 0.266944,
+        "dice": 0.421398,
+        "precision": 0.979579,
+        "recall": 0.268437,
+        "f1": 0.421398,
+        "fp_rate": 0.000522,
+        "fn_rate": 0.731563
+      },
+      {
+        "part_id": "20884",
+        "timing_ms": 7.12,
+        "iou": 0.012135,
+        "dice": 0.023978,
+        "precision": 0.539528,
+        "recall": 0.012262,
+        "f1": 0.023978,
+        "fp_rate": 0.002864,
+        "fn_rate": 0.987738
+      },
+      {
+        "part_id": "20891",
+        "timing_ms": 6.93,
+        "iou": 0.15745,
+        "dice": 0.272064,
+        "precision": 0.47235,
+        "recall": 0.191053,
+        "f1": 0.272064,
+        "fp_rate": 0.001594,
+        "fn_rate": 0.808947
+      },
+      {
+        "part_id": "20892",
+        "timing_ms": 6.77,
+        "iou": 0.285838,
+        "dice": 0.444595,
+        "precision": 0.650841,
+        "recall": 0.337609,
+        "f1": 0.444595,
+        "fp_rate": 0.002425,
+        "fn_rate": 0.662391
+      },
+      {
+        "part_id": "20895",
+        "timing_ms": 6.49,
+        "iou": 0.031056,
+        "dice": 0.060241,
+        "precision": 0.177994,
+        "recall": 0.036256,
+        "f1": 0.060241,
+        "fp_rate": 0.001733,
+        "fn_rate": 0.963744
+      },
+      {
+        "part_id": "20902",
+        "timing_ms": 7.48,
+        "iou": 0.379529,
+        "dice": 0.55023,
+        "precision": 0.856612,
+        "recall": 0.405276,
+        "f1": 0.55023,
+        "fp_rate": 0.0019,
+        "fn_rate": 0.594724
+      },
+      {
+        "part_id": "20912",
+        "timing_ms": 6.96,
+        "iou": 0.153368,
+        "dice": 0.265948,
+        "precision": 0.34023,
+        "recall": 0.218289,
+        "f1": 0.265948,
+        "fp_rate": 0.004004,
+        "fn_rate": 0.781711
+      },
+      {
+        "part_id": "20922",
+        "timing_ms": 6.13,
+        "iou": 0.037849,
+        "dice": 0.072937,
+        "precision": 0.192568,
+        "recall": 0.044988,
+        "f1": 0.072937,
+        "fp_rate": 0.003523,
+        "fn_rate": 0.955012
+      },
+      {
+        "part_id": "20941",
+        "timing_ms": 7.04,
+        "iou": 0.247217,
+        "dice": 0.39643,
+        "precision": 0.764493,
+        "recall": 0.267597,
+        "f1": 0.39643,
+        "fp_rate": 0.000892,
+        "fn_rate": 0.732403
+      },
+      {
+        "part_id": "20942",
+        "timing_ms": 6.16,
+        "iou": 0.096618,
+        "dice": 0.176211,
+        "precision": 0.108108,
+        "recall": 0.47619,
+        "f1": 0.176211,
+        "fp_rate": 0.008161,
+        "fn_rate": 0.52381
+      },
+      {
+        "part_id": "20952",
+        "timing_ms": 6.89,
+        "iou": 0.148159,
+        "dice": 0.258082,
+        "precision": 0.928208,
+        "recall": 0.149877,
+        "f1": 0.258082,
+        "fp_rate": 0.000839,
+        "fn_rate": 0.850123
+      },
+      {
+        "part_id": "20956",
+        "timing_ms": 6.44,
+        "iou": 0.116845,
+        "dice": 0.209241,
+        "precision": 0.456772,
+        "recall": 0.135702,
+        "f1": 0.209241,
+        "fp_rate": 0.002652,
+        "fn_rate": 0.864298
+      },
+      {
+        "part_id": "20959",
+        "timing_ms": 7.21,
+        "iou": 0.169721,
+        "dice": 0.290191,
+        "precision": 0.487973,
+        "recall": 0.206495,
+        "f1": 0.290191,
+        "fp_rate": 0.003086,
+        "fn_rate": 0.793505
+      },
+      {
+        "part_id": "20969",
+        "timing_ms": 6.3,
+        "iou": 0.002288,
+        "dice": 0.004565,
+        "precision": 0.016275,
+        "recall": 0.002655,
+        "f1": 0.004565,
+        "fp_rate": 0.003967,
+        "fn_rate": 0.997345
+      }
+    ]
+  },
+  "normal_fp": {
+    "aggregate": {
+      "mean": 0.002856294294543509,
+      "median": 0.002273609176999328,
+      "std": 0.001995853492295634,
+      "min": 0.0002780980804449569,
+      "max": 0.01749412159892509
+    },
+    "flagged_above_1pct": 9,
+    "total_checked": 894
+  },
+  "end_to_end": {
+    "defective_total": 110,
+    "classified_defective": 4,
+    "localization_reach_rate": 0.03636363636363636,
+    "loc_iou_above_0_1": 3,
+    "mean_pipeline_ms": 41.13017278128113,
+    "per_image": [
+      {
+        "part_id": "20042",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 52.75
+      },
+      {
+        "part_id": "20056",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.98
+      },
+      {
+        "part_id": "20068",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.61
+      },
+      {
+        "part_id": "20084",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.04
+      },
+      {
+        "part_id": "20095",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.58
+      },
+      {
+        "part_id": "20099",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.42
+      },
+      {
+        "part_id": "20117",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.27
+      },
+      {
+        "part_id": "20118",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.22
+      },
+      {
+        "part_id": "20121",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.18
+      },
+      {
+        "part_id": "20125",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 38.41
+      },
+      {
+        "part_id": "20129",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.33
+      },
+      {
+        "part_id": "20130",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.93
+      },
+      {
+        "part_id": "20139",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.12
+      },
+      {
+        "part_id": "20141",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 38.3
+      },
+      {
+        "part_id": "20142",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.95
+      },
+      {
+        "part_id": "20155",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.53
+      },
+      {
+        "part_id": "20158",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.01
+      },
+      {
+        "part_id": "20159",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.57
+      },
+      {
+        "part_id": "20172",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.87
+      },
+      {
+        "part_id": "20175",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.7
+      },
+      {
+        "part_id": "20177",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.58
+      },
+      {
+        "part_id": "20190",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.62
+      },
+      {
+        "part_id": "20193",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.86
+      },
+      {
+        "part_id": "20204",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.9
+      },
+      {
+        "part_id": "20209",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.0
+      },
+      {
+        "part_id": "20217",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.04
+      },
+      {
+        "part_id": "20228",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.6
+      },
+      {
+        "part_id": "20231",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.86
+      },
+      {
+        "part_id": "20236",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.94
+      },
+      {
+        "part_id": "20246",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.71
+      },
+      {
+        "part_id": "20259",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.91
+      },
+      {
+        "part_id": "20264",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.84
+      },
+      {
+        "part_id": "20275",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.13
+      },
+      {
+        "part_id": "20281",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.13
+      },
+      {
+        "part_id": "20295",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.01
+      },
+      {
+        "part_id": "20297",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.12
+      },
+      {
+        "part_id": "20319",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.11
+      },
+      {
+        "part_id": "20334",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.85
+      },
+      {
+        "part_id": "20378",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.89
+      },
+      {
+        "part_id": "20392",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.91
+      },
+      {
+        "part_id": "20403",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.97
+      },
+      {
+        "part_id": "20416",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.79
+      },
+      {
+        "part_id": "20426",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.69
+      },
+      {
+        "part_id": "20428",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.66
+      },
+      {
+        "part_id": "20434",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.03
+      },
+      {
+        "part_id": "20439",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.76
+      },
+      {
+        "part_id": "20452",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.81
+      },
+      {
+        "part_id": "20457",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.76
+      },
+      {
+        "part_id": "20465",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.77
+      },
+      {
+        "part_id": "20486",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.88
+      },
+      {
+        "part_id": "20487",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.91
+      },
+      {
+        "part_id": "20502",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.76
+      },
+      {
+        "part_id": "20517",
+        "classified_defective": true,
+        "localization_run": true,
+        "iou": 0.374108,
+        "f1": 0.54451,
+        "timing_ms": 48.05
+      },
+      {
+        "part_id": "20523",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.84
+      },
+      {
+        "part_id": "20535",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.93
+      },
+      {
+        "part_id": "20543",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.76
+      },
+      {
+        "part_id": "20544",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.02
+      },
+      {
+        "part_id": "20546",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.91
+      },
+      {
+        "part_id": "20561",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.83
+      },
+      {
+        "part_id": "20564",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.79
+      },
+      {
+        "part_id": "20587",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.1
+      },
+      {
+        "part_id": "20599",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.7
+      },
+      {
+        "part_id": "20600",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.08
+      },
+      {
+        "part_id": "20624",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.07
+      },
+      {
+        "part_id": "20625",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.13
+      },
+      {
+        "part_id": "20632",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.74
+      },
+      {
+        "part_id": "20640",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.87
+      },
+      {
+        "part_id": "20646",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.97
+      },
+      {
+        "part_id": "20660",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.65
+      },
+      {
+        "part_id": "20665",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.72
+      },
+      {
+        "part_id": "20667",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.73
+      },
+      {
+        "part_id": "20669",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.76
+      },
+      {
+        "part_id": "20671",
+        "classified_defective": true,
+        "localization_run": true,
+        "iou": 0.005718,
+        "f1": 0.011371,
+        "timing_ms": 47.53
+      },
+      {
+        "part_id": "20672",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.96
+      },
+      {
+        "part_id": "20682",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.16
+      },
+      {
+        "part_id": "20685",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.8
+      },
+      {
+        "part_id": "20724",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.76
+      },
+      {
+        "part_id": "20738",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.74
+      },
+      {
+        "part_id": "20744",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.81
+      },
+      {
+        "part_id": "20747",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.86
+      },
+      {
+        "part_id": "20754",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.54
+      },
+      {
+        "part_id": "20765",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 38.41
+      },
+      {
+        "part_id": "20772",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.82
+      },
+      {
+        "part_id": "20784",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.94
+      },
+      {
+        "part_id": "20785",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.8
+      },
+      {
+        "part_id": "20801",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.68
+      },
+      {
+        "part_id": "20804",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.88
+      },
+      {
+        "part_id": "20816",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.83
+      },
+      {
+        "part_id": "20821",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 39.81
+      },
+      {
+        "part_id": "20827",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.84
+      },
+      {
+        "part_id": "20829",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.05
+      },
+      {
+        "part_id": "20834",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.79
+      },
+      {
+        "part_id": "20848",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.93
+      },
+      {
+        "part_id": "20857",
+        "classified_defective": true,
+        "localization_run": true,
+        "iou": 0.278399,
+        "f1": 0.435543,
+        "timing_ms": 49.14
+      },
+      {
+        "part_id": "20870",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.87
+      },
+      {
+        "part_id": "20881",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.66
+      },
+      {
+        "part_id": "20882",
+        "classified_defective": true,
+        "localization_run": true,
+        "iou": 0.266944,
+        "f1": 0.421398,
+        "timing_ms": 48.2
+      },
+      {
+        "part_id": "20884",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.79
+      },
+      {
+        "part_id": "20891",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.77
+      },
+      {
+        "part_id": "20892",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.97
+      },
+      {
+        "part_id": "20895",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.9
+      },
+      {
+        "part_id": "20902",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.77
+      },
+      {
+        "part_id": "20912",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.87
+      },
+      {
+        "part_id": "20922",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.6
+      },
+      {
+        "part_id": "20941",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.14
+      },
+      {
+        "part_id": "20942",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.12
+      },
+      {
+        "part_id": "20952",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.15
+      },
+      {
+        "part_id": "20956",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 41.4
+      },
+      {
+        "part_id": "20959",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.87
+      },
+      {
+        "part_id": "20969",
+        "classified_defective": false,
+        "localization_run": false,
+        "iou": null,
+        "f1": null,
+        "timing_ms": 40.95
+      }
+    ]
+  }
+}

@@ -84,9 +84,26 @@ export interface LocalizationComparison {
   split_policy?: string
 }
 
+export interface ImprovedSVMMetrics {
+  accuracy: number
+  precision: number
+  recall: number
+  f1_score: number
+  confusion_matrix: number[][]
+  fp_rate: number
+  roc_auc: number
+  pr_auc: number
+  decision_threshold: number
+  oof_f1: number
+  oof_precision: number
+  oof_recall: number
+  prior_test_exposure: string
+}
+
 export interface ModelMetrics {
   svm: ClassificationMetrics
   random_forest: ClassificationMetrics
+  improved_svm?: ImprovedSVMMetrics
   localization?: LocalizationMetrics
   localization_comparison?: LocalizationComparison
 }

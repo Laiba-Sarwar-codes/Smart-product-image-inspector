@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../services/api'
-import type { ModelMetrics, LocalizationComparison, MethodMetrics } from '../types'
+import type { ModelMetrics, LocalizationComparison, MethodMetrics, ImprovedSVMMetrics } from '../types'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 
 export default function Evaluation() {
@@ -43,9 +43,13 @@ export default function Evaluation() {
       </div>
 
       <div className="grid grid-cols-2 gap-6">
-        <MetricsCard title="SVM" m={metrics.svm} />
-        <MetricsCard title="Random Forest" m={metrics.random_forest} />
+        <MetricsCard title="SVM (Baseline)" m={metrics.svm} />
+        <MetricsCard title="Random Forest (Baseline)" m={metrics.random_forest} />
       </div>
+
+      {metrics.improved_svm && (
+        <ImprovedSVMCard m={metrics.improved_svm} />
+      )}
 
       {metrics.localization && (
         <div className="mt-6 bg-white border border-slate-200 rounded-xl p-6">
@@ -155,6 +159,53 @@ function LocalizationComparisonTable({ cmp }: { cmp: LocalizationComparison }) {
         FP pixel rate = fraction of image pixels falsely marked as defect. Lower is better.
         Normal FP flagged = images where &gt;1% of pixels were predicted defective.
       </p>
+    </div>
+  )
+}
+
+function ImprovedSVMCard({ m }: { m: ImprovedSVMMetrics }) {
+  return (
+    <div className="mt-6 bg-white border border-amber-200 rounded-xl p-6">
+      <div className="flex items-start justify-between mb-1">
+        <h3 className="font-semibold text-slate-700">SVM — Improved (OOF Threshold)</h3>
+        <span className="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded font-medium">Active Classifier</span>
+      </div>
+      <p className="text-xs text-slate-500 mb-1">
+        Same HOG features and SVM kernel (C=1, gamma=scale, class_weight=balanced). Decision threshold
+        selected by 5-fold stratified OOF on training data only (threshold = {m.decision_threshold.toFixed(6)}).
+      </p>
+      <div className="text-xs bg-amber-50 border border-amber-200 rounded p-3 mb-4">
+        <strong className="text-amber-800">Prior test-set exposure:</strong>{' '}
+        <span className="text-amber-700">{m.prior_test_exposure || 'Threshold was selected on training OOF scores only. Test set evaluated once for final reporting.'}</span>
+      </div>
+      <div className="grid grid-cols-2 gap-6">
+        <div>
+          <p className="text-xs font-semibold text-slate-600 mb-2 uppercase tracking-wide">Test-set metrics (official, 1004 images)</p>
+          <div className="grid grid-cols-2 gap-3 text-sm mb-4">
+            <Stat label="Accuracy" value={m.accuracy.toFixed(3)} />
+            <Stat label="Precision" value={m.precision.toFixed(3)} />
+            <Stat label="Recall" value={m.recall.toFixed(3)} />
+            <Stat label="F1-score" value={m.f1_score.toFixed(3)} />
+            <Stat label="FP rate" value={m.fp_rate.toFixed(3)} />
+            <Stat label="ROC-AUC" value={m.roc_auc.toFixed(3)} />
+            <Stat label="PR-AUC" value={m.pr_auc.toFixed(3)} />
+          </div>
+          <ConfusionMatrix matrix={m.confusion_matrix} />
+        </div>
+        <div>
+          <p className="text-xs font-semibold text-slate-600 mb-2 uppercase tracking-wide">OOF metrics (training data, threshold selection)</p>
+          <div className="grid grid-cols-2 gap-3 text-sm">
+            <Stat label="OOF F1" value={m.oof_f1.toFixed(3)} />
+            <Stat label="OOF Precision" value={m.oof_precision.toFixed(3)} />
+            <Stat label="OOF Recall" value={m.oof_recall.toFixed(3)} />
+            <Stat label="Threshold" value={m.decision_threshold.toFixed(4)} />
+          </div>
+          <p className="text-xs text-slate-400 mt-4">
+            OOF = out-of-fold cross-validation on training set. Threshold chosen at argmax(F1) of OOF
+            precision-recall curve. No test data was used in threshold selection.
+          </p>
+        </div>
+      </div>
     </div>
   )
 }
