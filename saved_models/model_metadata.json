@@ -1,0 +1,39 @@
+{
+  "dataset": "KolektorSDD2",
+  "seed": 42,
+  "hog_config": {
+    "image_size": [
+      128,
+      128
+    ],
+    "orientations": 9,
+    "pixels_per_cell": [
+      8,
+      8
+    ],
+    "cells_per_block": [
+      2,
+      2
+    ],
+    "block_norm": "L2-Hys"
+  },
+  "feature_length": 8100,
+  "train_samples": 2331,
+  "train_defective": 246,
+  "train_proper_samples": 1981,
+  "val_samples": 350,
+  "val_defective": 37,
+  "test_samples": 1004,
+  "test_defective": 110,
+  "val_fraction": 0.15,
+  "svm_best_C": 1.0,
+  "svm_kernel": "rbf",
+  "rf_best_n_estimators": 100,
+  "rf_best_max_features": "sqrt",
+  "class_weight": "balanced",
+  "label_map": {
+    "0": "normal",
+    "1": "defective"
+  },
+  "positive_class": 1
+}

@@ -82,6 +82,8 @@ class ClassificationMetrics(BaseModel):
     confusion_matrix: list[list[int]]
     report: str
     defective_recall: float
+    roc_auc: Optional[float] = None
+    pr_auc: Optional[float] = None
 
 
 class LocalizationMetrics(BaseModel):
@@ -90,10 +92,23 @@ class LocalizationMetrics(BaseModel):
     evaluated_samples: int
 
 
+class DatasetInfo(BaseModel):
+    name: str
+    train_total: int
+    train_defective: int
+    train_normal: int
+    test_total: int
+    test_defective: int
+    test_normal: int
+    val_total: Optional[int] = None
+    val_defective: Optional[int] = None
+
+
 class MetricsResponse(BaseModel):
     svm: ClassificationMetrics
     random_forest: ClassificationMetrics
     localization: Optional[LocalizationMetrics] = None
+    dataset_info: Optional[DatasetInfo] = None
 
 
 class HistoryRecord(BaseModel):
